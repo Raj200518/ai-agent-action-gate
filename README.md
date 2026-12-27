@@ -48,4 +48,10 @@ A real mail integration would need authenticated reviewer identities, durable ap
 
 Core maintainer: **Rajwardhan Narayan Kamble**.
 
+## Contributing
+
+Start by running the demo, benchmark, and unit tests above. In your pull request, name the policy behavior you are testing and include the before/after benchmark results if decision counts change. Use fictional messages and the fake outbox.
+
+**First contribution:** Add a regression test for two restricted handoffs from different document IDs. Check that the audit entry keeps both source IDs and external email remains blocked.
+
 Licensed under [MIT](LICENSE).

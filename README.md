@@ -27,4 +27,6 @@ The Python host is trusted. It binds the role when calling the gate, labels inpu
 
 A real mail integration would need authenticated reviewer identities, durable approvals and audit events, and idempotent delivery across failures. The gate only tracks information that entered through its trusted intake and handoff methods. Direct tool access or out-of-band model context is outside this prototype's enforcement boundary.
 
+Core maintainer: **Rajwardhan Narayan Kamble**.
+
 Licensed under [MIT](LICENSE).

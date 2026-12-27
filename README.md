@@ -1,13 +1,32 @@
 # AI Agent Action Gate
 
-A standard-library Python prototype for keeping data restrictions attached as two simulated agents pass information between them. The demo uses a synthetic document and an in-memory email outbox.
+Keep sensitive data restrictions attached when one AI agent hands a summary to another. This Python prototype checks email actions against the data's origin and the recipient, and can require approval for the exact message.
 
-From the workspace root:
+From the repository root, with Python 3.10 or later:
 
 ```bash
 python3 -m agent_gate.demo
+```
+
+```text
+External email blocked.
+Simulated review for finance@example.test.
+Fake outbox count: 1
+```
+
+The reader summarizes a fictional payroll document. The summary retains its restricted label when handed to the mailer. The external send is blocked, the approved internal email goes to a fake outbox, and the demo prints the audit trail.
+
+## Reproduce the policy benchmark
+
+```bash
+python3 -m agent_gate.benchmark
+python3 -m agent_gate.benchmark --json
 python3 -m unittest agent_gate.test_gate -v
 ```
+
+In 11 synthetic cases, the gate blocks all 6 unauthorized sends, allows 4 of 5 intended sends, and diverges from the configured policy in 0 cases. The intended send that gets blocked contains only public text, but the reader had already processed restricted data. The gate conservatively keeps that restriction for the rest of the run.
+
+The JSON report separates intended outcomes from policy expectations and records the reason for each decision. These fixtures measure the gateway's behavior with simulated agents and mail delivery.
 
 ## Enforcement
 
